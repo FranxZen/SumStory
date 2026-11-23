@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SumStory - Where Math Is Fun!</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="math-background">
+        <span class="math-symbol symbol-1">+</span>
+        <span class="math-symbol symbol-2">÷</span>
+        <span class="math-symbol symbol-3">×</span>
+        <span class="math-symbol symbol-4">−</span>
+        <span class="math-symbol symbol-5">π</span>
+        <span class="math-symbol symbol-6">√</span>
+        <span class="math-symbol symbol-7">%</span>
+        <span class="math-symbol symbol-8">=</span>
+    </div>
+
+    <main class="container">
+
+        <!-- LEFT WELCOME PANEL -->
+        <section class="welcome">
+
+            <div class="math-icon">
+                <img
+                    src="assets/a_spritesheet_of_pompompurin_the_yellow_round_a.png"
+                    alt="pompompurinnn"
+                >
+            </div>
+
+            <h1>SumStory</h1>
+
+            <p class="tagline">
+                Explore numbers. Discover possibilities.
+            </p>
+
+            <div class="welcome-content">
+                <h2>Where Math Is Fun!</h2>
+
+                <p class="welcome-text">
+                    Learn math in a fun way and enjoy every step of your learning journey.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- RIGHT LOGIN PANEL -->
+        <section class="form-section">
+
+            <div class="form-container">
+
+                <!-- LOGIN FORM -->
+                <div class="form-box" id="loginBox">
+
+                    <div class="form-heading">
+                        <h2>Welcome Back!</h2>
+                        <p>Continue your learning adventure.</p>
+                    </div>
+
+                    <form id="loginForm">
+
+                        <div class="input-group">
+                            <label for="loginEmail">Email Address</label>
+                            <input
+                                type="email"
+                                id="loginEmail"
+                                placeholder="Enter your email"
+                                required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="loginPassword">Password</label>
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                placeholder="Enter your password"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            Login
+                        </button>
+
+                    </form>
+
+                    <p class="switch-text">
+                        Don't have an account?
+                        <button type="button" id="showSignup">
+                            Sign Up
+                        </button>
+                    </p>
+
+                </div>
+
+                <!-- SIGNUP FORM -->
+                <div class="form-box hidden" id="signupBox">
+
+                    <div class="form-heading">
+                        <h2>Create Account</h2>
+                        <p>Start your math adventure today!</p>
+                    </div>
+
+                    <form id="signupForm">
+
+                        <div class="input-group">
+                            <label for="signupName">Full Name</label>
+                            <input
+                                type="text"
+                                id="signupName"
+                                placeholder="Enter your name"
+                                required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="signupEmail">Email Address</label>
+                            <input
+                                type="email"
+                                id="signupEmail"
+                                placeholder="Enter your email"
+                                required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="signupPassword">Password</label>
+                            <input
+                                type="password"
+                                id="signupPassword"
+                                placeholder="Create a password"
+                                required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="Confirm your password"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            Create Account
+                        </button>
+
+                    </form>
+
+                    <p class="switch-text">
+                        Already have an account?
+                        <button type="button" id="showLogin">
+                            Login
+                        </button>
+                    </p>
+
+                </div>
+
+                <div id="message" class="message"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
