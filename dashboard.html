@@ -40,7 +40,7 @@ body {
     width: 100%;
     height: 100%;
 
-    background-image: url("nightdog.gif");
+    background-image: url("assets/nightdog.gif");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -398,6 +398,45 @@ function showMessage(message) {
     }, 2400);
 
 }
+
+
+
+// Soft, low-volume dashboard ambience. Starts after the first user interaction
+// so the browser's autoplay policy is respected.
+const DashboardAmbience = (() => {
+    let ctx = null, timer = null, noteIndex = 0;
+    const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 783.99, 698.46];
+    function playNote(freq, duration, volume, when=0) {
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const start = ctx.currentTime + when;
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(volume, start + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(start); osc.stop(start + duration + 0.03);
+    }
+    function tick() {
+        if (!ctx || ctx.state !== 'running') return;
+        const i = noteIndex++ % melody.length;
+        playNote(melody[i], 1.05, 0.026);
+        if (i % 4 === 0) playNote(melody[i] / 2, 1.45, 0.017, 0.02);
+    }
+    function start() {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!ctx) ctx = new AudioContext();
+        if (ctx.state === 'suspended') ctx.resume();
+        if (!timer) { tick(); timer = setInterval(tick, 720); }
+    }
+    return { start };
+})();
+
+window.addEventListener('pointerdown', () => DashboardAmbience.start(), { once: true });
+window.addEventListener('keydown', () => DashboardAmbience.start(), { once: true });
 
 
 // CHECK LOGIN STATUS
